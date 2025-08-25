@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Marathon Insurance Group - Trusted insurance brokers in Ontario for car, home, and business insurance">
+    <title>Marathon Insurance Group | Ontario Insurance Brokers</title>
+    <style>
+        :root {
+            --primary: #1d2e59;  /* Dark blue */
+            --secondary: #f1642f; /* Orange */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(29,46,89,0.8), rgba(29,46,89,0.8)), url('https://www.marathoninsurance.ca/wp-content/uploads/2025/07/insurance-agent-and-landlord-discussing-insurance-policies.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #e05516;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(241,100,47,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Marathon <span>Insurance</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>The Insurance Designed for Life</h2>
+            <p>Protect what matters most to you. Keep your loved ones and everything you've worked hard for safe.</p>
+            <a href="tel:+19058893616" class="btn">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>Finding the Best Insurance Brokers Near Me: A Complete Guide</h1>
+
+    <p>
+      When it comes to protecting your home, car, business, or even your family’s future, having the right insurance coverage is essential. But with so many options available, navigating the insurance marketplace on your own can feel overwhelming. That’s where experienced brokers step in. Instead of dealing with the complexity of different policies, comparing terms, and negotiating rates by yourself, an insurance broker works directly on your behalf to simplify the process. Searching for <a href="https://www.marathoninsurance.ca/">insurance brokers near me</a> can open the door to customized coverage solutions, professional guidance, and peace of mind knowing that your interests come first.
+    </p>
+        <img src="https://www.marathoninsurance.ca/wp-content/uploads/2025/07/insurance-agent-and-landlord-discussing-insurance-policies.webp" alt="Insurance services" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+            </div>
+<h2>What Do Insurance Brokers Do?</h2>
+    <p>
+      Insurance brokers are licensed professionals who act as intermediaries between clients and insurance companies. Unlike insurance agents who work for a single insurer, brokers have access to multiple providers and can compare policies across the market to find the most suitable option for their clients. They analyze your needs, assess risks, and present coverage plans that align with your goals and budget. Whether you are looking for auto insurance, home insurance, or business coverage, a broker’s primary responsibility is to ensure you are adequately protected without overpaying for unnecessary add-ons. Their independence makes them advocates for you, not the insurance companies.
+    </p>
+
+    <h2>Benefits of Working With a Local Broker</h2>
+    <p>
+      Choosing a local broker in Ontario offers significant advantages. Local brokers understand the unique risks faced by residents in the region, from harsh winter storms to flooding and other natural hazards. They also stay updated on provincial regulations, helping clients remain compliant with laws while still enjoying comprehensive protection. Beyond their knowledge, local brokers offer a personal touch—taking time to listen to your concerns, explain policy details in simple language, and provide one-on-one service. This personal relationship often results in a more tailored insurance experience compared to dealing with large corporations or online-only providers.
+    </p>
+
+    <h2>Types of Insurance a Broker Can Help You Find</h2>
+    <p>
+      Insurance needs vary widely, and a good broker can help with nearly every type of coverage. For homeowners, brokers can find policies that cover fire damage, theft, flooding, and liability. Car owners can rely on brokers to compare auto insurance rates and find options that balance affordability with strong protection. Business owners benefit greatly from brokers who specialize in commercial insurance, ensuring that property, liability, and employee coverage are included. Brokers can also assist with life insurance, disability coverage, and even specialized policies for unique risks. By bundling different policies, they often help clients save money while maximizing protection.
+    </p>
+
+    <h2>How Brokers Save You Time and Money</h2>
+    <p>
+      One of the biggest advantages of working with an insurance broker is the ability to save both time and money. Instead of spending hours searching online, requesting quotes, and trying to interpret complicated policy documents, a broker does the work for you. They use their expertise and access to multiple insurers to quickly narrow down the best options. Additionally, brokers are skilled negotiators who can often secure better rates than individuals would on their own. Because they are not tied to a single company, they can recommend competitive policies that balance cost and coverage effectively.
+    </p>
+
+    <h2>The Role of Brokers During Claims</h2>
+    <p>
+      Filing an insurance claim can be a stressful experience, especially if it involves major damage to your home or car. Insurance brokers provide invaluable support during this process. Instead of facing the insurance company alone, your broker advocates on your behalf, ensuring that your claim is handled fairly and efficiently. They help gather necessary documentation, communicate with adjusters, and answer any questions you may have along the way. Their goal is to make sure you receive the settlement you are entitled to under your policy, reducing the burden and confusion that often come with claims.
+    </p>
+
+    <h2>Technology and the Modern Insurance Broker</h2>
+    <p>
+      The role of insurance brokers has evolved with technology. Today’s brokers use digital tools to streamline the quoting process, making it faster and more transparent. Many brokers now offer online portals for clients to review policies, update information, and access documents anytime. They also use advanced analytics to tailor coverage recommendations more precisely. Despite these innovations, the human element remains irreplaceable. While technology makes processes efficient, the personalized advice and trust built through direct communication continue to be the cornerstone of broker-client relationships in Ontario.
+    </p>
+
+    <h2>Why Independent Advice Matters</h2>
+    <p>
+      Insurance can be complex, filled with fine print and confusing terminology. Having independent advice from a broker ensures that you understand exactly what you’re purchasing. Brokers take the time to break down coverage limits, exclusions, and deductibles so that there are no surprises later. Unlike agents tied to one provider, brokers prioritize what is best for you, not for an insurance company’s bottom line. This independence guarantees that you’re receiving recommendations based on your personal needs and risk profile rather than corporate quotas or incentives.
+    </p>
+
+    <h2>How to Choose the Right Insurance Broker</h2>
+    <p>
+      Not all brokers are the same, so it’s important to choose wisely. Start by checking that the broker is licensed to operate in Ontario. Look for professionals with a good reputation, strong customer reviews, and a track record of long-term client relationships. Transparency is also key—your broker should clearly explain fees, commissions, and how they earn their income. It’s wise to choose a broker who offers a wide range of insurance products so that you can bundle coverage when possible. Finally, consider the level of personal attention you want. A broker who is responsive and proactive will likely provide the best experience over time.
+    </p>
+
+    <h2>Common Misconceptions About Insurance Brokers</h2>
+    <p>
+      Many people mistakenly believe that using an insurance broker is more expensive than going directly to an insurer. In reality, brokers often save clients money by accessing exclusive deals and leveraging their relationships with providers. Another misconception is that brokers only work with businesses or wealthy clients, but in fact, they assist everyday homeowners, drivers, and families. Some also assume that brokers add unnecessary complexity to the process, when in fact they simplify it by filtering options and handling negotiations. Understanding these myths helps homeowners and drivers see the real value brokers provide.
+    </p>
+
+    <h2>Future of Insurance Brokers in Ontario</h2>
+    <p>
+      As the insurance landscape continues to evolve, brokers are expected to play an even more important role. With increasing risks from climate change, cyber threats, and economic uncertainty, individuals and businesses need trusted professionals to guide them through complex coverage decisions. Brokers who combine personalized service with advanced technology will stand out in the future market. While direct-to-consumer platforms will continue to grow, the expertise, trust, and advocacy provided by brokers will ensure they remain a crucial part of the industry in Ontario for years to come.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      Finding the right insurance coverage can be challenging, but working with a trusted broker makes the process much easier. From offering personalized advice and comparing multiple policies to advocating during claims and helping you save money, brokers provide unmatched value. Whether you are a homeowner, driver, or business owner in Ontario, relying on a professional ensures that your insurance is not only affordable but also tailored to your unique needs. Taking the time to work with a reliable insurance broker today is an investment in your financial security and peace of mind tomorrow.
+    </p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Insurance Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-car"></i>
+                <h3>Car Insurance Ontario</h3>
+                <p>Comprehensive auto insurance coverage tailored to Ontario drivers at competitive rates.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-home"></i>
+                <h3>Home Insurance Ontario</h3>
+                <p>Protect your home and belongings with customizable homeowners insurance policies.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-search-location"></i>
+                <h3>Insurance Brokers Near Me</h3>
+                <p>Local insurance experts helping you find the best coverage options in your area.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-building"></i>
+                <h3>Commercial Insurance</h3>
+                <p>Complete business insurance solutions to protect your company and assets.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-umbrella"></i>
+                <h3>Tenant Insurance</h3>
+                <p>Affordable protection for renters covering personal property and liability.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heart"></i>
+                <h3>Life Insurance</h3>
+                <p>Financial security for your loved ones with flexible life insurance options.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Our insurance experts are ready to help you find the perfect coverage for your needs.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> +1 (905) 889-3616</p>
+                <p><strong>Email:</strong> info@marathoninsurance.ca</p>
+                <p><strong>Address:</strong> 1 West Pearce St #300, Richmond Hill, ON L4B 3K3, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:+19058893616" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5754.77398150525!2d-79.383972!3d43.84780700000001!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2b35869b38ed%3A0xcb240a5cc83fffd0!2sMarathon%20Insurance%20Group!5e0!3m2!1sen!2sin!4v1735373755998!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Marathon</h3>
+                    <p>Trusted insurance brokers helping Ontario residents and businesses find the right coverage since 1959.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Insurance Services</h3>
+                    <p>Auto Insurance</p>
+                    <p>Home Insurance</p>
+                    <p>Commercial Insurance</p>
+                    <p>Life Insurance</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>+1 (905) 889-3616</p>
+                    <p>info@marathoninsurance.ca</p>
+                    <p>1 West Pearce St #300</p>
+                    <p>Richmond Hill, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Marathon Insurance Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
